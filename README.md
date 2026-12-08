@@ -132,7 +132,12 @@ This is an independent student project developed for educational and portfolio p
 All business information is based on publicly available sources and may not reflect current availability, prices, or restaurant policies.
 
 The chatbot is a demonstration prototype, not an official customer-service channel.
+## Screenshots
 
+### Homepage
+
+![Jani Biryani Chatbot Homepage](screenshots/homepage.png)
+*Figure 1: Homepage of the independent AI customer support chatbot.*
 ## Author
 
 Developed as a Computer Science portfolio project.
