@@ -4,51 +4,329 @@
     "project_type": "Unofficial student prototype"
   },
   "last_updated": "2026-12-08",
+  "research_note": "Third-party listings reviewed on 2026-12-08. These are not live stock checks.",
+
   "menu": [
     {
       "item": "Chicken Biryani",
       "price": null,
       "status": "listed",
-      "source": "https://janibiryani.com/pages/contact_us",
-      "last_checked": "2026-12-08"
+      "verification_status": "official_and_third_party_listed",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Official website",
+          "url": "https://janibiryani.com/pages/contact_us"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Bukhari Commercial",
+          "url": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Khadda Market",
+          "url": "https://www.foodpanda.pk/restaurant/tjsc/jani-biryani-khadda-market-tjsc"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Jauhar",
+          "url": "https://www.foodpanda.pk/restaurant/wkkt/jani-biryani-jauhar-wkkt"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Zamzama",
+          "url": "https://www.foodpanda.pk/restaurant/gjc2/jani-biryani-zamzama"
+        }
+      ]
     },
     {
       "item": "Veg Biryani",
       "price": null,
       "status": "listed",
-      "source": "https://janibiryani.com/pages/contact_us",
-      "last_checked": "2026-12-08"
+      "verification_status": "official_source_listed",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Official website",
+          "url": "https://janibiryani.com/pages/contact_us"
+        }
+      ]
+    },
+    {
+      "item": "Beef Biryani",
+      "price": null,
+      "status": "third_party_listed",
+      "verification_status": "third_party_listing",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Foodpanda",
+          "branch": "Bukhari Commercial",
+          "url": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Khadda Market",
+          "url": "https://www.foodpanda.pk/restaurant/tjsc/jani-biryani-khadda-market-tjsc"
+        }
+      ]
+    },
+    {
+      "item": "Aloo Biryani",
+      "price": null,
+      "status": "third_party_listed",
+      "verification_status": "third_party_listing",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Foodpanda",
+          "branch": "Bukhari Commercial",
+          "url": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Khadda Market",
+          "url": "https://www.foodpanda.pk/restaurant/tjsc/jani-biryani-khadda-market-tjsc"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Jauhar",
+          "url": "https://www.foodpanda.pk/restaurant/wkkt/jani-biryani-jauhar-wkkt"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Zamzama",
+          "url": "https://www.foodpanda.pk/restaurant/gjc2/jani-biryani-zamzama"
+        }
+      ]
+    },
+    {
+      "item": "Kheer",
+      "price": null,
+      "status": "third_party_listed",
+      "verification_status": "third_party_listing",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Foodpanda",
+          "branch": "Bukhari Commercial",
+          "url": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Zamzama",
+          "url": "https://www.foodpanda.pk/restaurant/gjc2/jani-biryani-zamzama"
+        }
+      ]
+    },
+    {
+      "item": "Coke",
+      "price": null,
+      "status": "third_party_listed",
+      "verification_status": "third_party_listing",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Foodpanda",
+          "branch": "Bukhari Commercial",
+          "url": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+        }
+      ]
+    },
+    {
+      "item": "Sprite",
+      "price": null,
+      "status": "third_party_listed",
+      "verification_status": "third_party_listing",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Foodpanda",
+          "branch": "Bukhari Commercial",
+          "url": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Jauhar",
+          "url": "https://www.foodpanda.pk/restaurant/wkkt/jani-biryani-jauhar-wkkt"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Zamzama",
+          "url": "https://www.foodpanda.pk/restaurant/gjc2/jani-biryani-zamzama"
+        }
+      ]
+    },
+    {
+      "item": "Coke Zero",
+      "price": null,
+      "status": "third_party_listed",
+      "verification_status": "third_party_listing",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Foodpanda",
+          "branch": "Bukhari Commercial",
+          "url": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Zamzama",
+          "url": "https://www.foodpanda.pk/restaurant/gjc2/jani-biryani-zamzama"
+        }
+      ]
+    },
+    {
+      "item": "Sprite Zero",
+      "price": null,
+      "status": "third_party_listed",
+      "verification_status": "third_party_listing",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Foodpanda",
+          "branch": "Jauhar",
+          "url": "https://www.foodpanda.pk/restaurant/wkkt/jani-biryani-jauhar-wkkt"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Zamzama",
+          "url": "https://www.foodpanda.pk/restaurant/gjc2/jani-biryani-zamzama"
+        }
+      ]
+    },
+    {
+      "item": "Dasani Water",
+      "price": null,
+      "status": "third_party_listed",
+      "verification_status": "third_party_listing",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Foodpanda",
+          "branch": "Bukhari Commercial",
+          "url": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Jauhar",
+          "url": "https://www.foodpanda.pk/restaurant/wkkt/jani-biryani-jauhar-wkkt"
+        },
+        {
+          "platform": "Foodpanda",
+          "branch": "Zamzama",
+          "url": "https://www.foodpanda.pk/restaurant/gjc2/jani-biryani-zamzama"
+        }
+      ]
+    },
+    {
+      "item": "OG Cucumber Raita",
+      "price": null,
+      "status": "third_party_listed",
+      "verification_status": "third_party_listing",
+      "current_availability": "unverified",
+      "sources": [
+        {
+          "platform": "Foodpanda",
+          "branch": "Bukhari Commercial",
+          "url": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+        }
+      ]
     }
   ],
+
+  "meal_categories": [
+    {
+      "name": "Family Buckets",
+      "status": "third_party_listed",
+      "current_availability": "unverified",
+      "source": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+    },
+    {
+      "name": "Extreme Value Meals",
+      "status": "third_party_listed",
+      "current_availability": "unverified",
+      "source": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+    },
+    {
+      "name": "Epic Duo",
+      "status": "third_party_listed",
+      "current_availability": "unverified",
+      "source": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+    },
+    {
+      "name": "Five Festival",
+      "status": "third_party_listed",
+      "current_availability": "unverified",
+      "source": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+    }
+  ],
+
   "branches": [
     {
       "name": "Badar Commercial",
       "address": "Badar Commercial, Near Mirchili, DHA Phase 6, Karachi",
       "status": "officially_published_address",
       "customer_facing_branch_confirmed": false,
-      "source": "https://janibiryani.com/pages/contact_us",
-      "last_checked": "2026-12-08"
+      "source": "https://janibiryani.com/pages/contact_us"
+    },
+    {
+      "name": "Bukhari Commercial",
+      "address": null,
+      "status": "third_party_listed",
+      "customer_facing_branch_confirmed": null,
+      "source": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
+    },
+    {
+      "name": "Khadda Market",
+      "address": null,
+      "status": "third_party_listed",
+      "customer_facing_branch_confirmed": null,
+      "source": "https://www.foodpanda.pk/restaurant/tjsc/jani-biryani-khadda-market-tjsc"
+    },
+    {
+      "name": "Jauhar",
+      "address": "Panda Kitchen, Ground Floor, Komal Heaven Apartment, Block 2, Gulistan-e-Jauhar, Karachi",
+      "status": "third_party_listed",
+      "customer_facing_branch_confirmed": null,
+      "source": "https://www.foodpanda.pk/restaurant/wkkt/jani-biryani-jauhar-wkkt"
+    },
+    {
+      "name": "Zamzama",
+      "address": null,
+      "status": "third_party_listed",
+      "customer_facing_branch_confirmed": null,
+      "source": "https://www.foodpanda.pk/restaurant/gjc2/jani-biryani-zamzama"
     }
   ],
+
   "delivery": {
     "available": null,
     "status": "unverified",
     "source": null,
     "last_checked": null
   },
+
   "contact": {
     "phone": "021111131131",
     "email": "janibiryani1@gmail.com",
     "source": "https://janibiryani.com/pages/contact_us",
     "last_checked": "2026-12-08"
   },
+
   "rules": [
     "Never invent menu prices, offers, branches, food items or delivery policies.",
     "A listed menu item does not mean its current availability is confirmed.",
-    "Never describe a published contact address as a customer-facing branch unless confirmed.",
-    "Treat unverified information as unknown.",
-    "If information is unavailable, ask the customer to contact the restaurant.",
-    "Never claim that information is real-time unless it has actually been checked."
+    "Clearly identify whether information comes from the official website or a third-party listing.",
+    "Only claim an item is listed at the specific branch whose source supports that claim.",
+    "Never describe a third-party listing as official confirmation.",
+    "Never describe a published contact address as a confirmed customer-facing branch unless verified.",
+    "Treat missing addresses and unverified information as unknown.",
+    "Never claim that information is real-time unless it has actually been checked.",
+    "Never claim access to Foodpanda or restaurant internal systems.",
+    "Do not invent prices from third-party listings."
   ],
+
   "disclaimer": "Independent student project. Not affiliated with, endorsed by, or operated by Jani Biryani."
 }
