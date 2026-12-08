@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jani Biryani - AI Support Prototype</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7f3ef;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            color: #9b2020;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: #444;
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            color: #777;
+            line-height: 1.5;
+        }
+
+        button {
+            background: #9b2020;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-family: inherit;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: #781818;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #chatBox {
+            display: none;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        #messages {
+            height: 320px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            padding: 11px 13px;
+            border-radius: 10px;
+            margin: 10px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .user {
+            background: #f4e5e5;
+            margin-left: 35px;
+        }
+
+        .bot {
+            background: #eeeeee;
+            margin-right: 35px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 8px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.5;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .input-area {
+                flex-direction: column;
+            }
+
+            .input-area button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            button {
+                transition: none;
+            }
+
+            button:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo" role="img" aria-label="Rice bowl">🍚</div>
+
+        <h1>Jani Biryani</h1>
+
+        <h2>AI Customer Support Assistant</h2>
+
+        <p class="subtitle">
+            Welcome! How can we help you today?
+        </p>
+
+        <button id="startButton" onclick="openChat()">
+            Start Chatting
+        </button>
+
+        <div id="chatBox">
+
+            <h3>Chat with us</h3>
+
+            <div id="messages" aria-live="polite">
+                <div class="message bot">
+                    <b>Jani:</b> Hello! How can I help you?
+                </div>
+            </div>
+
+            <div class="input-area">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Type your message..."
+                    aria-label="Message"
+                    autocomplete="off"
+                >
+
+                <button id="sendButton" onclick="sendMessage()">
+                    Send
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="disclaimer">
+            Independent student project for educational purposes.
+            Not affiliated with or officially endorsed by Jani Biryani.
+            Information is based on publicly available sources.
+        </p>
+
+    </div>
+
+    <script>
+
+        function openChat() {
+            document.getElementById("chatBox").style.display = "block";
+            document.getElementById("startButton").style.display = "none";
+            document.getElementById("userInput").focus();
+        }
+
+        function addMessage(sender, text, type) {
+            const messages = document.getElementById("messages");
+
+            const messageElement = document.createElement("div");
+            messageElement.className = "message " + type;
+
+            const label = document.createElement("b");
+            label.textContent = sender + ": ";
+
+            const content = document.createElement("span");
+            content.textContent = text;
+
+            messageElement.appendChild(label);
+            messageElement.appendChild(content);
+
+            messages.appendChild(messageElement);
+            messages.scrollTop = messages.scrollHeight;
+
+            return messageElement;
+        }
+
+        async function sendMessage() {
+
+            const input = document.getElementById("userInput");
+            const button = document.getElementById("sendButton");
+
+            const message = input.value.trim();
+
+            if (message === "" || button.disabled) {
+                return;
+            }
+
+            addMessage("You", message, "user");
+
+            input.value = "";
+            button.disabled = true;
+            button.textContent = "Sending...";
+
+            const loadingMessage = addMessage(
+                "Jani",
+                "Please wait...",
+                "bot"
+            );
+
+            // Create a 30-second timeout
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 30000);
+
+            try {
+
+                const response = await fetch("/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "text/plain"
+                    },
+                    body: message,
+                    signal: controller.signal
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server error");
+                }
+
+                const reply = await response.text();
+
+                loadingMessage.querySelector("span").textContent = reply;
+
+            } catch (error) {
+
+                if (error.name === "AbortError") {
+                    loadingMessage.querySelector("span").textContent =
+                        "The server took too long to respond. Please try again.";
+                } else {
+                    loadingMessage.querySelector("span").textContent =
+                        "Unable to connect. Please try again.";
+                }
+
+            } finally {
+
+                clearTimeout(timer);
+                button.disabled = false;
+                button.textContent = "Send";
+                input.focus();
+
+            }
+
+        }
+
+        document.getElementById("userInput").addEventListener(
+            "keydown",
+            function(event) {
+                if (event.key === "Enter") {
+                    sendMessage();
+                }
+            }
+        );
+
+    </script>
+
+</body>
+</html>
