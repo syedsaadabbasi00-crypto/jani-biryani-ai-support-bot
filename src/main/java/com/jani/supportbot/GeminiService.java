@@ -1,3 +1,4 @@
+
 package com.jani.supportbot;
 
 import org.slf4j.Logger;
@@ -43,9 +44,14 @@ public class GeminiService {
                 + "the customer's language.\n"
                 + "Reply in plain text only. Do not use Markdown, "
                 + "asterisks, hashtags or Markdown bullet symbols.\n"
-+ "Keep answers concise, clear and natural.\n"
-+ "Always finish every sentence. Never end a response mid-sentence.\n"
-+ "For simple questions, prefer 2 to 4 complete sentences.\n\n"
+                + "Keep answers concise, clear and natural.\n"
+                + "Always finish every sentence. Never end a response mid-sentence.\n"
+                + "For simple questions, prefer 2 to 4 complete sentences.\n"
+                + "When listing multiple menu items or categories, use "
+                + "short lines instead of one long paragraph.\n"
+                + "Use line breaks to organize information and make "
+                + "answers easy to scan on mobile.\n"
+                + "Keep important uncertainty about prices and availability clear.\n\n"
 
                 + "TONE AND PERSONALITY RULES:\n"
                 + "1. Adopt a friendly, helpful and conversational tone.\n"

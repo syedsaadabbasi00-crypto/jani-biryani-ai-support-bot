@@ -5,7 +5,6 @@
   },
   "last_updated": "2026-12-08",
   "research_note": "Third-party listings reviewed on 2026-12-08. These are not live stock checks.",
-
   "menu": [
     {
       "item": "Chicken Biryani",
@@ -37,19 +36,6 @@
           "platform": "Foodpanda",
           "branch": "Zamzama",
           "url": "https://www.foodpanda.pk/restaurant/gjc2/jani-biryani-zamzama"
-        }
-      ]
-    },
-    {
-      "item": "Veg Biryani",
-      "price": null,
-      "status": "listed",
-      "verification_status": "official_source_listed",
-      "current_availability": "unverified",
-      "sources": [
-        {
-          "platform": "Official website",
-          "url": "https://janibiryani.com/pages/contact_us"
         }
       ]
     },
@@ -235,7 +221,6 @@
       ]
     }
   ],
-
   "meal_categories": [
     {
       "name": "Family Buckets",
@@ -262,7 +247,6 @@
       "source": "https://www.foodpanda.pk/restaurant/npp9/jani-biryani-bukhari-commercial"
     }
   ],
-
   "branches": [
     {
       "name": "Badar Commercial",
@@ -300,21 +284,18 @@
       "source": "https://www.foodpanda.pk/restaurant/gjc2/jani-biryani-zamzama"
     }
   ],
-
   "delivery": {
     "available": null,
     "status": "unverified",
     "source": null,
     "last_checked": null
   },
-
   "contact": {
     "phone": "021111131131",
     "email": "janibiryani1@gmail.com",
     "source": "https://janibiryani.com/pages/contact_us",
     "last_checked": "2026-12-08"
   },
-
   "rules": [
     "Never invent menu prices, offers, branches, food items or delivery policies.",
     "A listed menu item does not mean its current availability is confirmed.",
@@ -327,6 +308,5 @@
     "Never claim access to Foodpanda or restaurant internal systems.",
     "Do not invent prices from third-party listings."
   ],
-
   "disclaimer": "Independent student project. Not affiliated with, endorsed by, or operated by Jani Biryani."
 }
