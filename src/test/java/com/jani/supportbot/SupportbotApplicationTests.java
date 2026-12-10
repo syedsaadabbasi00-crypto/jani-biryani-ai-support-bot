@@ -11,7 +11,8 @@ class SupportbotApplicationTests {
             new ChatController(
                     new GeminiService(
                             new KnowledgeService(new ObjectMapper()),
-                            "test-key"
+                            "test-key",
+                            "gemini-3.5-flash-lite"
                     )
             );
 
