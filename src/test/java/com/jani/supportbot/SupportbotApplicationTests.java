@@ -47,10 +47,10 @@ class SupportbotApplicationTests {
     }
 
     @Test
-    void first15RequestsShouldBeAllowedAnd16thRejected() {
+    void first12RequestsShouldBeAllowedAnd13thRejected() {
         ChatController controller = createController();
 
-        for (int i = 1; i <= 15; i++) {
+        for (int i = 1; i <= 12; i++) {
             assertTrue(controller.isRequestAllowed("192.168.1.1"));
         }
 
@@ -58,14 +58,13 @@ class SupportbotApplicationTests {
     }
 
     @Test
-    void differentIPsShouldHaveSeparateLimits() {
+    void globalLimitShouldBeSharedAcrossDifferentIPs() {
         ChatController controller = createController();
 
-        for (int i = 0; i < 15; i++) {
-            assertTrue(controller.isRequestAllowed("192.168.1.1"));
+        for (int i = 1; i <= 12; i++) {
+            assertTrue(controller.isRequestAllowed("192.168.1." + i));
         }
 
-        assertFalse(controller.isRequestAllowed("192.168.1.1"));
-        assertTrue(controller.isRequestAllowed("192.168.1.2"));
+        assertFalse(controller.isRequestAllowed("192.168.1.20"));
     }
 }

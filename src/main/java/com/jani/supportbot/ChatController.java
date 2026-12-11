@@ -1,3 +1,4 @@
+
 package com.jani.supportbot;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -8,13 +9,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 
 @RestController
 public class ChatController {
 
-    private static final int MAX_REQUESTS = 15;
+    private static final int MAX_REQUESTS_PER_IP = 15;
+    private static final int MAX_GLOBAL_REQUESTS = 12;
     private static final long WINDOW_MILLIS = 60_000L;
 
     private final GeminiService geminiService;
@@ -23,6 +24,9 @@ public class ChatController {
             new ConcurrentHashMap<>();
 
     private final AtomicLong requestCounter = new AtomicLong();
+
+    private long globalWindowStart = System.currentTimeMillis();
+    private int globalRequestCount = 0;
 
     public ChatController(GeminiService geminiService) {
         this.geminiService = geminiService;
@@ -49,7 +53,7 @@ public class ChatController {
         return ResponseEntity.ok(geminiService.getReply(message.trim()));
     }
 
-    // Retained for existing unit tests.
+    // Retained for existing validation tests.
     public String chat(String message) {
         String validationError = validateMessage(message);
 
@@ -84,27 +88,39 @@ public class ChatController {
         return request.getRemoteAddr();
     }
 
-    boolean isRequestAllowed(String clientIp) {
+    synchronized boolean isRequestAllowed(String clientIp) {
 
         long now = System.currentTimeMillis();
-        AtomicBoolean allowed = new AtomicBoolean(false);
 
-        requestWindows.compute(clientIp, (ip, window) -> {
+        RequestWindow window = requestWindows.get(clientIp);
 
-            if (window == null ||
-                    now - window.windowStart >= WINDOW_MILLIS) {
+        boolean ipWindowExpired = window == null
+                || now - window.windowStart >= WINDOW_MILLIS;
 
-                allowed.set(true);
-                return new RequestWindow(now, 1);
-            }
+        boolean globalWindowExpired =
+                now - globalWindowStart >= WINDOW_MILLIS;
 
-            if (window.requestCount < MAX_REQUESTS) {
-                window.requestCount++;
-                allowed.set(true);
-            }
+        if (globalWindowExpired) {
+            globalWindowStart = now;
+            globalRequestCount = 0;
+        }
 
-            return window;
-        });
+        if (!ipWindowExpired &&
+                window.requestCount >= MAX_REQUESTS_PER_IP) {
+            return false;
+        }
+
+        if (globalRequestCount >= MAX_GLOBAL_REQUESTS) {
+            return false;
+        }
+
+        if (ipWindowExpired) {
+            requestWindows.put(clientIp, new RequestWindow(now, 1));
+        } else {
+            window.requestCount++;
+        }
+
+        globalRequestCount++;
 
         if (requestCounter.incrementAndGet() % 256 == 0) {
             requestWindows.entrySet().removeIf(
@@ -113,7 +129,7 @@ public class ChatController {
             );
         }
 
-        return allowed.get();
+        return true;
     }
 
     private static class RequestWindow {
