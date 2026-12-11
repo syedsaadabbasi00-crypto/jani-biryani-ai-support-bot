@@ -1,0 +1,9 @@
+.git
+.github
+target/
+**/target/
+.env
+**/.env
+src/main/resources/knowledge/jani-info-backup.json
+screenshots/
+*.zip
